@@ -333,12 +333,43 @@ export type ShowcaseProject = {
     responsibilities: string[];
     tech: string[];
     image?: string;
+    /** Looping WebM shown instead of the image (image becomes its poster). */
+    video?: string;
     live?: string;
     github?: string;
     flagship?: boolean;
 }
 
 export const projects: ShowcaseProject[] = [
+    {
+        title: "SiteRing",
+        role: "Creator & Full Stack Engineer",
+        description: "A mobile-first SaaS for geofenced staff attendance on job sites. Crews punch in from their own phone, only inside the ring drawn around the site, while owners see a live board of who is on site, late or flagged.",
+        responsibilities: [
+            "Built anti-spoofing checks on every punch: three GPS readings in a 1.5 s hold, server-side geofence distance, and network-city, travel-speed and time-zone cross-checks that flag odd punches for review.",
+            "Architected a Turborepo of three Cloudflare Workers (admin, crew, ops) sharing one D1 database through Drizzle ORM with tenant-scoped data access.",
+            "Designed a low-literacy crew UX: username and PIN sign-in, a two-tap punch, 44 px targets and full Hindi localisation enforced in CI.",
+            "Kept a living design system and screen gallery as the source of truth, with a CI check that fails when a route has no designed screen."
+        ],
+        tech: ["React Router", "TypeScript", "Cloudflare Workers", "Cloudflare D1", "Drizzle ORM", "Tailwind CSS", "shadcn/ui", "Vitest", "Playwright", "Turborepo"],
+        image: "/images/sitering.webp",
+        live: "https://sitering.bezdock.com",
+        flagship: true,
+    },
+    {
+        title: "DesignHub",
+        role: "Creator & Maintainer",
+        description: "Design systems your coding agents follow. Tokens, component contracts, icons and flows live as files in the repo; Claude Code reads them over MCP before writing UI, and every change an agent proposes is approved visually in a review app.",
+        responsibilities: [
+            "Built an MCP server and Claude Code plugin whose hooks block hardcoded colours and spacing at edit time and reply with the token to use.",
+            "Wrote a Zod-based format and validator covering aliases, themes, APCA and WCAG contrast, component contracts and SVG icon rules, with CSS, Tailwind v4 and TypeScript generation.",
+            "Shipped a review app where Approve and Reject are commits on the PR branch, plus a GitHub Action gate so design changes merge only through review."
+        ],
+        tech: ["TypeScript", "React", "MCP", "Claude Code", "Zod", "Tailwind CSS", "GitHub Actions", "pnpm"],
+        image: "/images/designhub.webp",
+        video: "/images/designhub.webm",
+        live: "https://designhub.bezdock.com",
+    },
     {
         title: "Tickd",
         role: "Creator & Full Stack Engineer",
@@ -352,7 +383,20 @@ export const projects: ShowcaseProject[] = [
         image: "/images/tickd.webp",
         live: "https://tickd.akhiakl.in",
         github: "https://github.com/akhiakl/tickd",
-        flagship: true,
+    },
+    {
+        title: "DrawMyTrip",
+        role: "Creator & Full Stack Engineer",
+        description: "Craft an interactive travel route map, drawn by AI or by hand, and share it with a single link. Guest-first: no accounts and no user database; maps save in the browser and shared trips are immutable short links backed by Upstash Redis.",
+        responsibilities: [
+            "Built AI route planning against any OpenAI-compatible LLM with Zod-validated structured output, plus a manual editor, poster export and remixable share links.",
+            "Designed DB-less share links on Upstash Redis that stay live 60 days after the last view.",
+            "Shipped with production rigour: Vitest and Playwright with enforced coverage, SonarCloud quality gate, Sentry and Better Stack monitoring."
+        ],
+        tech: ["Next.js", "TypeScript", "MapLibre", "Leaflet", "Zod", "Upstash Redis", "Tailwind CSS", "Vitest", "Playwright"],
+        image: "/images/drawmytrip.webp",
+        live: "https://drawmytrip.click",
+        github: "https://github.com/akhiakl/drawmytrip",
     },
     {
         title: "SvgIn-React",
@@ -383,12 +427,6 @@ export type CurrentlyBuildingProject = {
 }
 
 export const currentlyBuilding: CurrentlyBuildingProject[] = [
-    {
-        title: "Grand Tour",
-        description: "A Next.js travel app that turns a trip idea into an AI-generated route on an interactive Leaflet map. Guests get no database at all, plans live in localStorage, and shared trips are stored as TTL-based links in Upstash Redis. The free tier limit is enforced at three separate layers so it can't be bypassed from the client.",
-        tech: ["Next.js", "TypeScript", "Leaflet", "Upstash Redis", "Tailwind CSS"],
-        status: "In Progress",
-    },
     {
         title: "StoreBridge",
         description: "A Shopify embedded app for bulk migrating and syncing store data across multiple Shopify stores. Built on Shopify's Bulk Operations API, with Redis as the sole persistence layer instead of a traditional database.",

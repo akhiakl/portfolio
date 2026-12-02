@@ -51,6 +51,7 @@ export const SITE_CONTENT_QUERY = /* GraphQL */ `
         responsibilities
         tech
         image { __typename sys { id } url }
+        video { __typename sys { id } url }
         live
         github
         flagship

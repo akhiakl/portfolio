@@ -46,10 +46,16 @@ describe("main site components", () => {
         )
 
         expect(screen.getByText("Featured Projects")).toBeTruthy()
+        expect(screen.getByText("SiteRing")).toBeTruthy()
+        expect(screen.getByText("Flagship Project")).toBeTruthy()
         expect(screen.getByText("Tickd")).toBeTruthy()
+        const demo = screen.getByLabelText("DesignHub demo")
+        expect(demo.tagName).toBe("VIDEO")
+        expect(demo.getAttribute("poster")).toBe("/images/designhub.webp")
+        expect(demo.querySelector("source")?.getAttribute("type")).toBe("video/webm")
         expect(screen.getByText("SvgIn-React")).toBeTruthy()
         expect(screen.getByText("Currently Building")).toBeTruthy()
-        expect(screen.getByText("Grand Tour")).toBeTruthy()
+        expect(screen.getByText("StoreBridge")).toBeTruthy()
         expect(screen.getAllByText("Experience").length).toBeGreaterThan(0)
 
         const corraTab = screen.getByRole("button", { name: "Corra" })

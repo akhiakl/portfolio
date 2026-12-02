@@ -49,8 +49,26 @@ function ProjectCard({
               alt={project.title}
               fill
               sizes="(max-width: 768px) 100vw, 700px"
-              className="h-full w-full object-cover opacity-60 transition-all duration-300 group-hover:opacity-80 group-hover:scale-105"
+              className={cn(
+                "h-full w-full object-cover opacity-60 transition-all duration-300 group-hover:opacity-80 group-hover:scale-105",
+                project.video && "motion-safe:hidden",
+              )}
             />}
+            {project.video && (
+              // Silent looping demo; reduced-motion visitors get the still image above instead.
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={project.image}
+                aria-label={`${project.title} demo`}
+                className="absolute inset-0 h-full w-full object-cover opacity-60 transition-all duration-300 group-hover:opacity-80 group-hover:scale-105 motion-reduce:hidden"
+              >
+                <source src={project.video} type="video/webm" />
+              </video>
+            )}
           </div>
           <div className="absolute inset-0 bg-accent/10 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-0" />
         </a>
