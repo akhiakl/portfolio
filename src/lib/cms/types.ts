@@ -52,6 +52,7 @@ export type RawProject = Sys & {
   responsibilities?: Maybe<string[]>
   tech?: Maybe<string[]>
   image?: Maybe<RawAsset>
+  video?: Maybe<RawAsset>
   live?: Maybe<string>
   github?: Maybe<string>
   flagship?: Maybe<boolean>

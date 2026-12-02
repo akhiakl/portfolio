@@ -189,6 +189,7 @@ export function mapProjects(raw: RawProject[], options: MapOptions): ShowcasePro
       responsibilities: strList(item.responsibilities),
       tech: strList(item.tech),
       image: str(item.image?.url),
+      video: str(item.video?.url),
       live: str(item.live),
       github: str(item.github),
       flagship: item.flagship === true,

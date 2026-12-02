@@ -30,7 +30,7 @@ const raw: RawSiteData = {
             { company: "No roles", rolesCollection: null },
         ],
     },
-    projectCollection: { items: [{ sys: { id: "p1" }, title: "Proj", role: "Creator", description: "Desc", flagship: true, image: { url: "https://img" } }, { title: "Missing role" }] },
+    projectCollection: { items: [{ sys: { id: "p1" }, title: "Proj", role: "Creator", description: "Desc", flagship: true, image: { url: "https://img" }, video: { url: "https://vid.webm" } }, { title: "Missing role" }] },
     currentProjectCollection: { items: [{ sys: { id: "c1" }, title: "WIP", description: "Soon" }] },
 }
 
@@ -54,7 +54,7 @@ describe("buildSiteContent", () => {
         expect(content.skills).toEqual([{ entryId: undefined, title: "Core", skills: ["React"] }])
         expect(content.experiences).toHaveLength(1)
         expect(content.experiences[0].roles).toEqual([{ entryId: undefined, role: "Lead", period: "2024", location: "", note: undefined, description: ["Did things"] }])
-        expect(content.projects).toEqual([{ entryId: undefined, title: "Proj", role: "Creator", description: "Desc", responsibilities: [], tech: [], image: "https://img", live: undefined, github: undefined, flagship: true }])
+        expect(content.projects).toEqual([{ entryId: undefined, title: "Proj", role: "Creator", description: "Desc", responsibilities: [], tech: [], image: "https://img", video: "https://vid.webm", live: undefined, github: undefined, flagship: true }])
         expect(content.currentlyBuilding).toEqual([{ entryId: undefined, title: "WIP", description: "Soon", tech: [], status: "In Progress" }])
         expect(content.settingsEntryId).toBeUndefined()
     })
